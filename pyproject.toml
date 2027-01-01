@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neb-sdk"
+version = "0.1.0"
+description = "The models that the NEB chain trains, checked against the blocks that commit to them"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Documentation = "https://neuralenginebyte.org/sdk/"
+Repository = "https://github.com/SilasEigen/neb-sdk"
+Specification = "https://github.com/SilasEigen/neb/blob/main/spec/combined-ticket.md"
+
+[tool.setuptools]
+packages = ["neb_sdk"]

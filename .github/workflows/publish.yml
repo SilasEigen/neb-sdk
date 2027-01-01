@@ -1,0 +1,62 @@
+name: publish
+
+# Started by hand on the tag of a release, once per registry:
+#   gh workflow run publish.yml --ref v0.1.0 -f registry=pypi
+# Each registry trusts this file of this repository, so there is no token to keep.
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Where to publish
+        type: choice
+        options: [pypi, npm]
+        required: true
+
+permissions: {}
+
+jobs:
+  pypi:
+    if: inputs.registry == 'pypi' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: take the signed packages of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wheel="neb_sdk-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+          source="neb_sdk-${GITHUB_REF_NAME#v}.tar.gz"
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "$wheel" --pattern "$source" --pattern SHA256SUMS
+          cd dist
+          sha256sum --check --strict SHA256SUMS
+          rm SHA256SUMS
+          test -f "$wheel" && test -f "$source"
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  npm:
+    if: inputs.registry == 'npm' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: the tag names the version of the package
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: node --test
+      - run: npm publish

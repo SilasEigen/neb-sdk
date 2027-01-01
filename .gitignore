@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+examples/esp32/neb_esp32/neb_model.h

@@ -1,0 +1,14 @@
+{
+  "name": "neb-sdk",
+  "version": "0.1.0",
+  "description": "Create NEB addresses, read balances, send payments and watch for incoming ones, with post-quantum addresses by default.",
+  "type": "module",
+  "exports": { ".": { "types": "./types/index.d.ts", "default": "./src/index.js" } },
+  "types": "./types/index.d.ts",
+  "files": ["src", "types"],
+  "engines": { "node": ">=24.6" },
+  "scripts": { "test": "node --test" },
+  "license": "Apache-2.0",
+  "homepage": "https://neuralenginebyte.org/sdk/",
+  "repository": { "type": "git", "url": "git+https://github.com/SilasEigen/neb-sdk.git", "directory": "js" }
+}
