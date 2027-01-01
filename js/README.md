@@ -7,8 +7,7 @@ It needs Node.js 24.6 or later and has no dependencies. Types for TypeScript are
 ## Install
 
 ```
-git clone https://github.com/SilasEigen/neb-sdk
-npm install ./neb-sdk/js
+npm install neb-sdk
 ```
 
 ## Create an address

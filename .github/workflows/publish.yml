@@ -30,10 +30,10 @@ jobs:
           wheel="neb_sdk-${GITHUB_REF_NAME#v}-py3-none-any.whl"
           source="neb_sdk-${GITHUB_REF_NAME#v}.tar.gz"
           gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist \
-            --pattern "$wheel" --pattern "$source" --pattern SHA256SUMS
+            --pattern "*.whl" --pattern "*.tar.gz" --pattern "*.tgz" --pattern SHA256SUMS
           cd dist
           sha256sum --check --strict SHA256SUMS
-          rm SHA256SUMS
+          rm SHA256SUMS ./*.tgz
           test -f "$wheel" && test -f "$source"
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
@@ -59,4 +59,13 @@ jobs:
       - name: the tag names the version of the package
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
       - run: node --test
-      - run: npm publish
+      - name: publish the signed package of the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern "*.whl" --pattern "*.tar.gz" --pattern "*.tgz" --pattern SHA256SUMS
+          (cd dist && sha256sum --check --strict SHA256SUMS)
+          tar -xzf "dist/neb-sdk-${GITHUB_REF_NAME#v}.tgz"
+          cd package
+          npm publish

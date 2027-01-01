@@ -22,9 +22,7 @@ The work check covers one block. To know which chain has the most work, the pack
 ## Install
 
 ```
-git clone https://github.com/SilasEigen/neb-sdk
-cd neb-sdk
-pip install .
+pip install neb-sdk
 ```
 
 Or install the wheel of a [release](https://github.com/SilasEigen/neb-sdk/releases), after you check its signature (see below).
@@ -140,13 +138,14 @@ The tests check the hash function against the published BLAKE3 values, the forwa
 
 ## Verify a release
 
-Each release has the wheel and the source archive, a `SHA256SUMS` file signed with the NEB release key (`SHA256SUMS.asc`), and a detached signature for each package (`.sig`). It's the key that signs the [`neb` releases](https://github.com/SilasEigen/neb/releases). The public key is the release asset `release-key.asc`, fingerprint `EBF3 A9A0 37BC D121 0464  2A30 D7FC 5241 9E25 BBC4`.
+Each release has the Python wheel, its source archive and the JavaScript package (`.tgz`), a `SHA256SUMS` file signed with the NEB release key (`SHA256SUMS.asc`), and a detached signature for each package (`.sig`). It's the key that signs the [`neb` releases](https://github.com/SilasEigen/neb/releases). The public key is the release asset `release-key.asc`, fingerprint `EBF3 A9A0 37BC D121 0464  2A30 D7FC 5241 9E25 BBC4`.
 
 ```bash
 gpg --import release-key.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS
-pip install neb_sdk-0.1.0-py3-none-any.whl
+pip install neb_sdk-0.1.0-py3-none-any.whl   # Python
+npm install ./neb-sdk-0.1.0.tgz              # JavaScript
 ```
 
 Changes are listed in [CHANGELOG.md](https://github.com/SilasEigen/neb-sdk/blob/main/CHANGELOG.md).
